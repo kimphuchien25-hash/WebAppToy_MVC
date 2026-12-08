@@ -1,0 +1,248 @@
+﻿@model IEnumerable<WebAppToy.Models.Product>
+@{
+    ViewBag.Title = "Index";
+}
+
+<!-- breadcrumbs -->
+<div class="breadcrumbs">
+    <div class="container">
+        <ol class="breadcrumb breadcrumb1 animated wow slideInLeft" data-wow-delay=".5s">
+            <li><a href="@Url.Action("Index", "Home")"><span class="glyphicon glyphicon-home" aria-hidden="true"></span>Home</a></li>
+            <li class="active">Products</li>
+        </ol>
+    </div>
+</div>
+<div class="products">
+    <div class="container">
+        <div class="col-md-4 products-left">
+            <div class="filter-price animated wow slideInUp" data-wow-delay=".5s">
+                <h3>Filter By Price</h3>
+                <ul class="dropdown-menu1">
+                    <li>
+                        <a href="">
+                            <div id="slider-range"></div>
+                            <input type="text" id="amount" style="border: 0" />
+                        </a>
+                    </li>
+                </ul>
+                <script type='text/javascript'>
+//<![CDATA[
+                                                                                                        $(window).load(function(){
+                                                                                                         $( "#slider-range" ).slider({
+                                                                                                                range: true,
+                                                                                                                min: 0,
+                                                                                                                max: 100000,
+                                                                                                                values: [ 20000, 80000 ],
+                                                                                                                slide: function( event, ui ) {  $( "#amount" ).val( "$" + ui.values[ 0 ] + " - $" + ui.values[ 1 ] );
+                                                                                                                }
+                                                                                                     });
+                                                                                                    $( "#amount" ).val( "$" + $( "#slider-range" ).slider( "values", 0 ) + " - $" + $( "#slider-range" ).slider( "values", 1 ) );
+
+
+                                                                                                        });//]]>
+                </script>
+                <script type="text/javascript" src="~/js/jquery-ui.min.js"></script>
+                <!---->
+            </div>
+            @Html.Action("GetCategory", "Product")
+            <div class="new-products animated wow slideInUp" data-wow-delay=".5s">
+                <h3>New Products</h3>
+                <div class="new-products-grids">
+                    <div class="new-products-grid">
+                        <div class="new-products-grid-left">
+                            <a href="@Url.Action("Details", "Product")"><img src="~/images/6.jpg" alt=" " class="img-responsive" /></a>
+                        </div>
+                        <div class="new-products-grid-right">
+                            <h4>@Html.ActionLink("occaecat cupidatat", "Details", "Product")</h4>
+                            <div class="rating">
+                                <div class="rating-left">
+                                    <img src="~/images/2.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/2.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/2.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/1.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/1.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="clearfix"> </div>
+                            </div>
+                            <div class="simpleCart_shelfItem new-products-grid-right-add-cart">
+                                <p> <span class="item_price">$180</span><a class="item_add" href="#">add to cart </a></p>
+                            </div>
+                        </div>
+                        <div class="clearfix"> </div>
+                    </div>
+                    <div class="new-products-grid">
+                        <div class="new-products-grid-left">
+                            <a href="@Url.Action("Details", "Product")"><img src="~/images/26.jpg" alt=" " class="img-responsive" /></a>
+                        </div>
+                        <div class="new-products-grid-right">
+                            <h4>@Html.ActionLink("eum fugiat quo", "Details", "Product")</h4>
+                            <div class="rating">
+                                <div class="rating-left">
+                                    <img src="~/images/2.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/2.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/2.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/1.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/1.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="clearfix"> </div>
+                            </div>
+                            <div class="simpleCart_shelfItem new-products-grid-right-add-cart">
+                                <p> <span class="item_price">$250</span><a class="item_add" href="#">add to cart </a></p>
+                            </div>
+                        </div>
+                        <div class="clearfix"> </div>
+                    </div>
+                    <div class="new-products-grid">
+                        <div class="new-products-grid-left">
+                            <a href="@Url.Action("Details", "Product")"><img src="~/images/11.jpg" alt=" " class="img-responsive" /></a>
+                        </div>
+                        <div class="new-products-grid-right">
+                            <h4>@Html.ActionLink("officia deserunt", "Details", "Product")</h4>
+                            <div class="rating">
+                                <div class="rating-left">
+                                    <img src="~/images/2.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/2.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/2.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/1.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="rating-left">
+                                    <img src="~/images/1.png" alt=" " class="img-responsive">
+                                </div>
+                                <div class="clearfix"> </div>
+                            </div>
+                            <div class="simpleCart_shelfItem new-products-grid-right-add-cart">
+                                <p> <span class="item_price">$259</span><a class="item_add" href="#">add to cart </a></p>
+                            </div>
+                        </div>
+                        <div class="clearfix"> </div>
+                    </div>
+                </div>
+            </div>
+            <div class="men-position animated wow slideInUp" data-wow-delay=".5s">
+                <a href="@Url.Action("Details", "Product")"><img src="~/images/27.jpg" alt=" " class="img-responsive" /></a>
+                <div class="men-position-pos">
+                    <h4>Summer collection</h4>
+                    <h5><span>55%</span> Flat Discount</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8 products-right">
+            <div class="products-right-grid">
+                <div class="products-right-grids animated wow slideInRight" data-wow-delay=".5s">
+                    <div class="sorting">
+                        <select id="country" onchange="change_country(this.value)" class="frm-field required sect">
+                            <option value="null">Default sorting</option>
+                            <option value="null">Sort by popularity</option>
+                            <option value="null">Sort by average rating</option>
+                            <option value="null">Sort by price</option>
+                        </select>
+                    </div>
+                    <div class="sorting-left">
+                        <select id="country1" onchange="change_country(this.value)" class="frm-field required sect">
+                            <option value="null">Item on page 9</option>
+                            <option value="null">Item on page 18</option>
+                            <option value="null">Item on page 32</option>
+                            <option value="null">All</option>
+                        </select>
+                    </div>
+                    <div class="clearfix"> </div>
+                </div>
+                <div class="products-right-grids-position animated wow slideInRight" data-wow-delay=".5s">
+                    <img src="~/images/18.jpg" alt=" " class="img-responsive" />
+                    <div class="products-right-grids-position1">
+                        <h4>2016 New Collection</h4>
+                        <p>
+                            Temporibus autem quibusdam et aut officiis debitis aut rerum
+                            necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae
+                            non recusandae.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="products-right-grids-bottom">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-4 products-right-grids-bottom-grid">
+                        <div class="new-collections-grid1 products-right-grid1 animated wow slideInUp" data-wow-delay=".5s" style="margin-bottom: 1em;">
+                            <div class="new-collections-grid1-image">
+                                <a href="@Url.Action("Details", "Product")" class="product-image"><img src="~/images/@item.ProImage" alt=" " class="img-responsive" style="width: 100%; height: 240px; object-fit: contain;"></a>
+                                <div class="new-collections-grid1-image-pos products-right-grids-pos">
+                                    @Html.ActionLink("Quick View", "Details", new { id = item.ProId })
+                                </div>
+                                <div class="new-collections-grid1-right products-right-grids-pos-right">
+                                    <div class="rating">
+                                        <div class="rating-left">
+                                            <img src="~/images/2.png" alt=" " class="img-responsive">
+                                        </div>
+                                        <div class="rating-left">
+                                            <img src="~/images/2.png" alt=" " class="img-responsive">
+                                        </div>
+                                        <div class="rating-left">
+                                            <img src="~/images/2.png" alt=" " class="img-responsive">
+                                        </div>
+                                        <div class="rating-left">
+                                            <img src="~/images/1.png" alt=" " class="img-responsive">
+                                        </div>
+                                        <div class="rating-left">
+                                            <img src="~/images/1.png" alt=" " class="img-responsive">
+                                        </div>
+                                        <div class="clearfix"> </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h4>@Html.ActionLink(item.ProName, "Details", new { id = item.ProId })</h4>
+                            <p>@item.ProShortDescription</p>
+                            <div class="simpleCart_shelfItem products-right-grid1-add-cart">
+                                <p><i>$@item.ProOldPrice</i> <span class="item_price">$@item.ProPrice</span><a class="item_add" href="#">add to cart </a></p>
+                            </div>
+                        </div>
+                    </div>
+                }
+                <div class="clearfix"> </div>
+            </div>
+            <nav class="numbering animated wow slideInRight" data-wow-delay=".5s">
+                <ul class="pagination paging">
+                    <li>
+                        <a href="#" aria-label="Previous">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+                    <li class="active"><a href="#">1<span class="sr-only">(current)</span></a></li>
+                    <li><a href="#">2</a></li>
+                    <li><a href="#">3</a></li>
+                    <li><a href="#">4</a></li>
+                    <li><a href="#">5</a></li>
+                    <li>
+                        <a href="#" aria-label="Next">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="clearfix"> </div>
+    </div>
+</div>
+<!-- //breadcrumbs -->

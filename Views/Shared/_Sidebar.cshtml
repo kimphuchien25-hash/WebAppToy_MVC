@@ -1,0 +1,10 @@
+﻿@model IEnumerable<WebAppToy.Models.Category>
+<div class="categories animated wow slideInUp" data-wow-delay=".5s">
+    <h3>Categories</h3>
+    <ul class="cate">
+        @foreach (var item in Model)
+        {
+            <li>@item.CatName<span>(1)</span></li>
+        }
+    </ul>
+</div>
