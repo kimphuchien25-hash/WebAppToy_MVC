@@ -1,0 +1,94 @@
+﻿@model WebAppToy.Models.Product
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="ProName">Product Name <span class="text-danger">*</span></label>
+            @Html.TextBoxFor(m => m.ProName, new { @class = "form-control", placeholder = "e.g., Gundam Aerial", required = "required", maxlength = "100" })
+            @Html.ValidationMessageFor(m => m.ProName, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="CatId">Category</label>
+            @Html.DropDownList("CatId", null, "-- Select Category --", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.CatId, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="ProPrice">Price <span class="text-danger">*</span></label>
+            @Html.TextBoxFor(m => m.ProPrice, "{0:0.##}", new { @class = "form-control", placeholder = "e.g., 320", required = "required" })
+            @Html.ValidationMessageFor(m => m.ProPrice, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label for="ProOldPrice">Old Price</label>
+            @Html.TextBoxFor(m => m.ProOldPrice, "{0:0.##}", new { @class = "form-control", placeholder = "Optional, e.g., 380" })
+            @Html.ValidationMessageFor(m => m.ProOldPrice, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>
+
+<div class="form-group">
+    <label for="ProShortDescription">Short Description</label>
+    @Html.TextBoxFor(m => m.ProShortDescription, new { @class = "form-control", placeholder = "Brief summary shown on product cards", maxlength = "250" })
+    @Html.ValidationMessageFor(m => m.ProShortDescription, "", new { @class = "text-danger" })
+</div>
+
+<div class="form-group">
+    <label for="ProLongDescription">Long Description</label>
+    @Html.TextAreaFor(m => m.ProLongDescription, 4, 40, new { @class = "form-control", placeholder = "Detailed toy description..." })
+    @Html.ValidationMessageFor(m => m.ProLongDescription, "", new { @class = "text-danger" })
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label for="imageFile">Main Image (ProImage)</label>
+            @if (Model != null && !string.IsNullOrEmpty(Model.ProImage))
+            {
+                <div style="margin-bottom: 8px;">
+                    <img src="~/images/@Model.ProImage" alt="Current ProImage" class="admin-thumb" />
+                </div>
+            }
+            <input type="file" id="imageFile" name="imageFile" accept="image/*" class="form-control" style="margin-bottom: 6px;" />
+            @Html.TextBoxFor(m => m.ProImage, new { @class = "form-control input-sm", placeholder = "Or existing path e.g. Toy/1.jpg", maxlength = "100" })
+            @Html.ValidationMessageFor(m => m.ProImage, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label for="imageFile2">Gallery Image 2 (ProImage2)</label>
+            @if (Model != null && !string.IsNullOrEmpty(Model.ProImage2))
+            {
+                <div style="margin-bottom: 8px;">
+                    <img src="~/images/@Model.ProImage2" alt="Current ProImage2" class="admin-thumb" />
+                </div>
+            }
+            <input type="file" id="imageFile2" name="imageFile2" accept="image/*" class="form-control" style="margin-bottom: 6px;" />
+            @Html.TextBoxFor(m => m.ProImage2, new { @class = "form-control input-sm", placeholder = "Optional path e.g. Toy/1_2.jpg", maxlength = "100" })
+            @Html.ValidationMessageFor(m => m.ProImage2, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label for="imageFile3">Gallery Image 3 (ProImage3)</label>
+            @if (Model != null && !string.IsNullOrEmpty(Model.ProImage3))
+            {
+                <div style="margin-bottom: 8px;">
+                    <img src="~/images/@Model.ProImage3" alt="Current ProImage3" class="admin-thumb" />
+                </div>
+            }
+            <input type="file" id="imageFile3" name="imageFile3" accept="image/*" class="form-control" style="margin-bottom: 6px;" />
+            @Html.TextBoxFor(m => m.ProImage3, new { @class = "form-control input-sm", placeholder = "Optional path e.g. Toy/1_3.jpg", maxlength = "100" })
+            @Html.ValidationMessageFor(m => m.ProImage3, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>

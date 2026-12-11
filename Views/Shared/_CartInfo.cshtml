@@ -1,0 +1,26 @@
+﻿@using WebAppToy.Models;
+@{
+    List<Cart> listCart = Session["Cart"] as List<Cart>;
+    int totalQty = listCart != null ? listCart.Sum(x => x.Quantity) : 0;
+    decimal totalPrice = listCart != null ? listCart.Sum(x => x.Quantity * x.Product.ProPrice) : 0m;
+}
+
+<div class="cart box_1">
+    <a href="@Url.Action("Index", "ShoppingCart")">
+        <h3>
+            <div class="total">
+                <span>$@totalPrice.ToString("N2")</span> (<span>@totalQty</span> @(totalQty == 1 ? "item" : "items"))
+            </div>
+            <i class="fa-solid fa-cart-shopping cart-icon-anim" aria-hidden="true"></i>
+        </h3>
+    </a>
+    @if (totalQty > 0)
+    {
+        <p><a href="@Url.Action("ClearCart", "ShoppingCart")" onclick="return confirm('Clear all items from your cart?');">Empty Cart</a></p>
+    }
+    else
+    {
+        <p><a href="@Url.Action("Index", "ShoppingCart")">Empty Cart</a></p>
+    }
+    <div class="clearfix"> </div>
+</div>

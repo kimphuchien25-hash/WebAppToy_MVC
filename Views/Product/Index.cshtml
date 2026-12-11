@@ -7,7 +7,7 @@
 <div class="breadcrumbs">
     <div class="container">
         <ol class="breadcrumb breadcrumb1 animated wow slideInLeft" data-wow-delay=".5s">
-            <li><a href="@Url.Action("Index", "Home")"><span class="glyphicon glyphicon-home" aria-hidden="true"></span>Home</a></li>
+            <li><a href="@Url.Action("Index", "Home")"><i class="fa-solid fa-house" aria-hidden="true" style="margin-right: 6px;"></i>Home</a></li>
             <li class="active">Products</li>
         </ol>
     </div>
@@ -55,21 +55,11 @@
                         <div class="new-products-grid-right">
                             <h4>@Html.ActionLink("occaecat cupidatat", "Details", "Product")</h4>
                             <div class="rating">
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/1.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/1.png" alt=" " class="img-responsive">
-                                </div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
                                 <div class="clearfix"> </div>
                             </div>
                             <div class="simpleCart_shelfItem new-products-grid-right-add-cart">
@@ -85,21 +75,11 @@
                         <div class="new-products-grid-right">
                             <h4>@Html.ActionLink("eum fugiat quo", "Details", "Product")</h4>
                             <div class="rating">
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/1.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/1.png" alt=" " class="img-responsive">
-                                </div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
                                 <div class="clearfix"> </div>
                             </div>
                             <div class="simpleCart_shelfItem new-products-grid-right-add-cart">
@@ -115,21 +95,11 @@
                         <div class="new-products-grid-right">
                             <h4>@Html.ActionLink("officia deserunt", "Details", "Product")</h4>
                             <div class="rating">
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/1.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/1.png" alt=" " class="img-responsive">
-                                </div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
                                 <div class="clearfix"> </div>
                             </div>
                             <div class="simpleCart_shelfItem new-products-grid-right-add-cart">
@@ -187,27 +157,17 @@
                     <div class="col-md-4 products-right-grids-bottom-grid">
                         <div class="new-collections-grid1 products-right-grid1 animated wow slideInUp" data-wow-delay=".5s" style="margin-bottom: 1em;">
                             <div class="new-collections-grid1-image">
-                                <a href="@Url.Action("Details", "Product")" class="product-image"><img src="~/images/@item.ProImage" alt=" " class="img-responsive" style="width: 100%; height: 240px; object-fit: contain;"></a>
+                                <a href="@Url.Action("Details", "Product", new { id = item.ProId })" class="product-image"><img src="~/images/@item.ProImage" alt="@item.ProName" class="img-responsive" style="width: 100%; height: 240px; object-fit: contain;"></a>
                                 <div class="new-collections-grid1-image-pos products-right-grids-pos">
                                     @Html.ActionLink("Quick View", "Details", new { id = item.ProId })
                                 </div>
                                 <div class="new-collections-grid1-right products-right-grids-pos-right">
                                     <div class="rating">
-                                        <div class="rating-left">
-                                            <img src="~/images/2.png" alt=" " class="img-responsive">
-                                        </div>
-                                        <div class="rating-left">
-                                            <img src="~/images/2.png" alt=" " class="img-responsive">
-                                        </div>
-                                        <div class="rating-left">
-                                            <img src="~/images/2.png" alt=" " class="img-responsive">
-                                        </div>
-                                        <div class="rating-left">
-                                            <img src="~/images/1.png" alt=" " class="img-responsive">
-                                        </div>
-                                        <div class="rating-left">
-                                            <img src="~/images/1.png" alt=" " class="img-responsive">
-                                        </div>
+                                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                        <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
+                                        <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
                                         <div class="clearfix"> </div>
                                     </div>
                                 </div>
@@ -215,7 +175,7 @@
                             <h4>@Html.ActionLink(item.ProName, "Details", new { id = item.ProId })</h4>
                             <p>@item.ProShortDescription</p>
                             <div class="simpleCart_shelfItem products-right-grid1-add-cart">
-                                <p><i>$@item.ProOldPrice</i> <span class="item_price">$@item.ProPrice</span><a class="item_add" href="#">add to cart </a></p>
+                                <p><i>$@item.ProOldPrice</i> <span class="item_price">$@item.ProPrice</span><a href="@Url.Action("OrderNow", "ShoppingCart", new { Id = item.ProId })">add to cart </a></p>
                             </div>
                         </div>
                     </div>

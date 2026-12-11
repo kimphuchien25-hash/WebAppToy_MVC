@@ -1,0 +1,139 @@
+﻿@model IEnumerable<WebAppToy.Models.Product>
+@{
+    ViewBag.Title = "Dashboard";
+    var recentOrders = ViewBag.RecentOrders as List<WebAppToy.Models.Order>;
+    decimal totalRevenue = ViewBag.TotalRevenue != null ? (decimal)ViewBag.TotalRevenue : 0m;
+}
+
+<div class="admin-stats-grid">
+    <div class="admin-stat-card">
+        <div>
+            <div class="admin-stat-label">Categories</div>
+            <div class="admin-stat-value">@ViewBag.CategoryCount</div>
+        </div>
+        <div class="admin-stat-icon stat-blue">
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+        </div>
+    </div>
+
+    <div class="admin-stat-card">
+        <div>
+            <div class="admin-stat-label">Products</div>
+            <div class="admin-stat-value">@ViewBag.ProductCount</div>
+        </div>
+        <div class="admin-stat-icon stat-orange">
+            <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+        </div>
+    </div>
+
+    <div class="admin-stat-card">
+        <div>
+            <div class="admin-stat-label">Orders</div>
+            <div class="admin-stat-value">@ViewBag.OrderCount</div>
+        </div>
+        <div class="admin-stat-icon stat-purple">
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+        </div>
+    </div>
+
+    <div class="admin-stat-card">
+        <div>
+            <div class="admin-stat-label">Revenue</div>
+            <div class="admin-stat-value">$@totalRevenue.ToString("N2")</div>
+        </div>
+        <div class="admin-stat-icon stat-green">
+            <i class="fa-solid fa-sack-dollar" aria-hidden="true"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h4><i class="fa-solid fa-cubes" aria-hidden="true"></i> Latest Products</h4>
+                <a href="@Url.Action("Index", "Product", new { area = "Admin" })" class="btn btn-xs btn-default">Manage All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.ProImage))
+                                    {
+                                        <img src="~/images/@item.ProImage" alt="@item.ProName" class="admin-thumb" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No image</span>
+                                    }
+                                </td>
+                                <td><strong>@item.ProName</strong></td>
+                                <td>@(item.Category != null ? item.Category.CatName : "-")</td>
+                                <td>$@item.ProPrice.ToString("N2")</td>
+                                <td class="text-right">
+                                    <a href="@Url.Action("Edit", "Product", new { area = "Admin", id = item.ProId })" class="btn btn-xs btn-default">Edit</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h4><i class="fa-solid fa-receipt" aria-hidden="true"></i> Recent Orders</h4>
+                <a href="@Url.Action("Index", "Order", new { area = "Admin" })" class="btn btn-xs btn-default">Manage All</a>
+            </div>
+            @if (recentOrders != null && recentOrders.Count > 0)
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var ord in recentOrders)
+                            {
+                                <tr>
+                                    <td>#@ord.OrderId</td>
+                                    <td>@ord.CustomerName</td>
+                                    <td><span class="status-badge status-processing">@ord.Status</span></td>
+                                    <td class="text-right">
+                                        <a href="@Url.Action("Details", "Order", new { area = "Admin", id = ord.OrderId })" class="btn btn-xs btn-default">View</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="admin-card-body text-center text-muted" style="padding: 36px 20px;">
+                    <i class="fa-solid fa-inbox" style="font-size: 28px; margin-bottom: 10px; display: block;"></i>
+                    No orders yet.
+                </div>
+            }
+        </div>
+    </div>
+</div>

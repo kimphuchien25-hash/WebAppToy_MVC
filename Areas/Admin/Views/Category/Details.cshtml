@@ -1,0 +1,46 @@
+﻿@model WebAppToy.Models.Category
+
+@{
+    ViewBag.Title = "Category Details";
+}
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h4><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Category Details</h4>
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-default">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to List
+        </a>
+    </div>
+    <div class="admin-card-body">
+        <dl class="dl-horizontal">
+            <dt>ID</dt>
+            <dd>#@Model.Id</dd>
+            <dt>Category Name</dt>
+            <dd><strong>@Model.CatName</strong></dd>
+            <dt>Products Count</dt>
+            <dd>@(Model.Products != null ? Model.Products.Count : 0)</dd>
+        </dl>
+
+        @if (Model.Products != null && Model.Products.Count > 0)
+        {
+            <hr />
+            <h5>Products in this category</h5>
+            <ul class="list-group" style="max-width: 480px;">
+                @foreach (var p in Model.Products)
+                {
+                    <li class="list-group-item">
+                        <span>@p.ProName</span>
+                        <span class="pull-right"><strong>$@p.ProPrice.ToString("N2")</strong></span>
+                    </li>
+                }
+            </ul>
+        }
+
+        <div class="admin-action-group" style="margin-top: 15px;">
+            <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-admin-primary">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit
+            </a>
+            <a href="@Url.Action("Index")" class="btn btn-default">Back to List</a>
+        </div>
+    </div>
+</div>

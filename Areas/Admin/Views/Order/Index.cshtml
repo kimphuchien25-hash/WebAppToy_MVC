@@ -1,0 +1,93 @@
+﻿@model IEnumerable<WebAppToy.Models.Order>
+
+@{
+    ViewBag.Title = "Orders";
+}
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h4><i class="fa-solid fa-receipt" aria-hidden="true"></i> Order List (@Model.Count())</h4>
+        @using (Html.BeginForm("Index", "Order", FormMethod.Get, new { @class = "admin-search-form" }))
+        {
+            @Html.DropDownList("status", (SelectList)ViewBag.StatusList, "-- All Statuses --", new { @class = "form-control input-sm" })
+            <button type="submit" class="btn btn-sm btn-default">
+                <i class="fa-solid fa-filter" aria-hidden="true"></i> Filter
+            </button>
+            if (ViewBag.SelectedStatus != null)
+            {
+                <a href="@Url.Action("Index")" class="btn btn-sm btn-link">Reset</a>
+            }
+        }
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover admin-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Order Date</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th style="width: 230px;" class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        decimal orderTotal = item.OrderDetails != null
+                            ? item.OrderDetails.Sum(d => (d.Price ?? 0m) * (d.Quantity ?? 0))
+                            : 0m;
+                        string statusClass = "status-" + (item.Status ?? "processing").ToLowerInvariant();
+                        <tr>
+                            <td>
+                                <strong>#@item.OrderId</strong>
+                                @if (!string.IsNullOrEmpty(item.OrderName))
+                                {
+                                    <div><small class="text-muted">@item.OrderName</small></div>
+                                }
+                            </td>
+                            <td>
+                                <strong>@item.CustomerName</strong>
+                                @if (!string.IsNullOrEmpty(item.CustomerEmail))
+                                {
+                                    <div><small class="text-muted">@item.CustomerEmail</small></div>
+                                }
+                            </td>
+                            <td>@item.CustomerPhone</td>
+                            <td>@(item.OrderDate.HasValue ? item.OrderDate.Value.ToString("dd/MM/yyyy") : "-")</td>
+                            <td><strong style="color: #D8703F;">$@orderTotal.ToString("N2")</strong></td>
+                            <td>@item.PaymentType</td>
+                            <td><span class="status-badge @statusClass">@item.Status</span></td>
+                            <td class="text-right">
+                                <div class="admin-action-group">
+                                    <a href="@Url.Action("Details", new { id = item.OrderId })" class="btn btn-xs btn-info">
+                                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i> Details
+                                    </a>
+                                    <a href="@Url.Action("Edit", new { id = item.OrderId })" class="btn btn-xs btn-warning">
+                                        <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Status
+                                    </a>
+                                    <a href="@Url.Action("Delete", new { id = item.OrderId })" class="btn btn-xs btn-danger">
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i> Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted" style="padding: 36px;">
+                            No orders found.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

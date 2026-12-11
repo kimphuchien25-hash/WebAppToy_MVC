@@ -1,0 +1,28 @@
+﻿@model WebAppToy.Models.Product
+
+@{
+    ViewBag.Title = "Create Product";
+}
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h4><i class="fa-solid fa-plus" aria-hidden="true"></i> Create Product</h4>
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-default">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to List
+        </a>
+    </div>
+    <div class="admin-card-body">
+        @using (Html.BeginForm("Create", "Product", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Partial("_ProductFormFields", Model)
+
+            <div class="admin-action-group" style="margin-top: 12px;">
+                <button type="submit" class="btn btn-admin-primary">
+                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Create Product
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-default">Cancel</a>
+            </div>
+        }
+    </div>
+</div>

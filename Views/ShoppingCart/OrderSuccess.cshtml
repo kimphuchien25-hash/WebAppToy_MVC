@@ -1,0 +1,34 @@
+﻿@{
+    ViewBag.Title = "OrderSuccess";
+}
+
+<!-- breadcrumbs -->
+<div class="breadcrumbs">
+    <div class="container">
+        <ol class="breadcrumb breadcrumb1 animated wow slideInLeft" data-wow-delay=".5s">
+            <li><a href="@Url.Action("Index", "Home")"><i class="fa-solid fa-house" aria-hidden="true" style="margin-right: 6px;"></i>Home</a></li>
+            <li class="active">Order Success</li>
+        </ol>
+    </div>
+</div>
+<!-- //breadcrumbs -->
+
+<div class="checkout">
+    <div class="container">
+        <div class="cart-success-box animated wow slideInUp" data-wow-delay=".3s">
+            <div class="cart-success-icon">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            </div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Your order has been placed successfully. Thank you for shopping at <strong>Galactic Toy</strong>!</p>
+            <div class="cart-actions-row" style="justify-content: center;">
+                <a href="@Url.Action("Index", "Product")" class="cart-btn cart-btn-primary">
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Continue Shopping
+                </a>
+                <a href="@Url.Action("Index", "Home")" class="cart-btn cart-btn-dark">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+﻿@model IEnumerable<WebAppToy.Models.Category>
+
+@{
+    ViewBag.Title = "Categories";
+}
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h4><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Category List</h4>
+        <a href="@Url.Action("Create")" class="btn btn-sm btn-admin-primary">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> Create New
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">ID</th>
+                    <th>Category Name</th>
+                    <th style="width: 140px;">Products</th>
+                    <th style="width: 240px;" class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><strong>#@item.Id</strong></td>
+                        <td>@item.CatName</td>
+                        <td>
+                            <span class="label label-default">@(item.Products != null ? item.Products.Count : 0) items</span>
+                        </td>
+                        <td class="text-right">
+                            <div class="admin-action-group">
+                                <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-xs btn-warning">
+                                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit
+                                </a>
+                                <a href="@Url.Action("Details", new { id = item.Id })" class="btn btn-xs btn-info">
+                                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i> Details
+                                </a>
+                                <a href="@Url.Action("Delete", new { id = item.Id })" class="btn btn-xs btn-danger">
+                                    <i class="fa-solid fa-trash" aria-hidden="true"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

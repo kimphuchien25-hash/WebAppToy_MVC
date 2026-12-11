@@ -7,7 +7,7 @@
 <div class="breadcrumbs">
     <div class="container">
         <ol class="breadcrumb breadcrumb1 animated wow slideInLeft" data-wow-delay=".5s">
-            <li><a href="@Url.Action("Index", "Home")"><span class="glyphicon glyphicon-home" aria-hidden="true"></span>Home</a></li>
+            <li><a href="@Url.Action("Index", "Home")"><i class="fa-solid fa-house" aria-hidden="true" style="margin-right: 6px;"></i>Home</a></li>
             <li class="active">Single Page</li>
         </ol>
     </div>
@@ -160,7 +160,7 @@
                     <div class="clearfix"> </div>
                 </div>
                 <div class="occasion-cart">
-                    <a class="item_add" href="#">add to cart </a>
+                    <a href="@Url.Action("OrderNow", "ShoppingCart", new { Id = Model.ProId })">add to cart </a>
                 </div>
                 <div class="social">
                     <div class="social-left">
@@ -168,10 +168,10 @@
                     </div>
                     <div class="social-right">
                         <ul class="social-icons">
-                            <li><a href="#" class="facebook"></a></li>
-                            <li><a href="#" class="twitter"></a></li>
-                            <li><a href="#" class="g"></a></li>
-                            <li><a href="#" class="instagram"></a></li>
+                            <li><a href="#" class="facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+                            <li><a href="#" class="twitter" aria-label="Twitter"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a></li>
+                            <li><a href="#" class="g" aria-label="Google Plus"><i class="fa-brands fa-google-plus-g" aria-hidden="true"></i></a></li>
+                            <li><a href="#" class="instagram" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
                         </ul>
                     </div>
                     <div class="clearfix"> </div>
@@ -208,7 +208,7 @@
                                     <div class="bootstrap-tab-text-grid-right">
                                         <ul>
                                             <li><a href="#">Admin</a></li>
-                                            <li><a href="#"><span class="glyphicon glyphicon-share" aria-hidden="true"></span>Reply</a></li>
+                                            <li><a href="#"><i class="fa-solid fa-share" aria-hidden="true" style="margin-right: 5px;"></i>Reply</a></li>
                                         </ul>
                                         <p>
                                             Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis
@@ -225,7 +225,7 @@
                                     <div class="bootstrap-tab-text-grid-right">
                                         <ul>
                                             <li><a href="#">Admin</a></li>
-                                            <li><a href="#"><span class="glyphicon glyphicon-share" aria-hidden="true"></span>Reply</a></li>
+                                            <li><a href="#"><i class="fa-solid fa-share" aria-hidden="true" style="margin-right: 5px;"></i>Reply</a></li>
                                         </ul>
                                         <p>
                                             Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis
@@ -279,21 +279,11 @@
                         </div>
                         <div class="new-collections-grid1-right">
                             <div class="rating">
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/1.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/1.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/1.png" alt=" " class="img-responsive">
-                                </div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
                                 <div class="clearfix"> </div>
                             </div>
                         </div>
@@ -315,21 +305,11 @@
                             </div>
                             <div class="new-collections-grid1-right">
                                 <div class="rating">
-                                    <div class="rating-left">
-                                        <img src="~/images/2.png" alt=" " class="img-responsive">
-                                    </div>
-                                    <div class="rating-left">
-                                        <img src="~/images/2.png" alt=" " class="img-responsive">
-                                    </div>
-                                    <div class="rating-left">
-                                        <img src="~/images/2.png" alt=" " class="img-responsive">
-                                    </div>
-                                    <div class="rating-left">
-                                        <img src="~/images/2.png" alt=" " class="img-responsive">
-                                    </div>
-                                    <div class="rating-left">
-                                        <img src="~/images/2.png" alt=" " class="img-responsive">
-                                    </div>
+                                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
                                     <div class="clearfix"> </div>
                                 </div>
                             </div>
@@ -350,21 +330,11 @@
                             </div>
                             <div class="new-collections-grid1-right">
                                 <div class="rating">
-                                    <div class="rating-left">
-                                        <img src="~/images/2.png" alt=" " class="img-responsive">
-                                    </div>
-                                    <div class="rating-left">
-                                        <img src="~/images/1.png" alt=" " class="img-responsive">
-                                    </div>
-                                    <div class="rating-left">
-                                        <img src="~/images/1.png" alt=" " class="img-responsive">
-                                    </div>
-                                    <div class="rating-left">
-                                        <img src="~/images/1.png" alt=" " class="img-responsive">
-                                    </div>
-                                    <div class="rating-left">
-                                        <img src="~/images/1.png" alt=" " class="img-responsive">
-                                    </div>
+                                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
                                     <div class="clearfix"> </div>
                                 </div>
                             </div>
@@ -387,21 +357,11 @@
                         </div>
                         <div class="new-collections-grid1-right">
                             <div class="rating">
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/2.png" alt=" " class="img-responsive">
-                                </div>
-                                <div class="rating-left">
-                                    <img src="~/images/1.png" alt=" " class="img-responsive">
-                                </div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
                                 <div class="clearfix"> </div>
                             </div>
                         </div>

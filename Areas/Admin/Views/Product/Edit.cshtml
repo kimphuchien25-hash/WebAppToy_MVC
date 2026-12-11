@@ -1,0 +1,29 @@
+﻿@model WebAppToy.Models.Product
+
+@{
+    ViewBag.Title = "Edit Product";
+}
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h4><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit Product</h4>
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-default">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to List
+        </a>
+    </div>
+    <div class="admin-card-body">
+        @using (Html.BeginForm("Edit", "Product", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.ProId)
+            @Html.Partial("_ProductFormFields", Model)
+
+            <div class="admin-action-group" style="margin-top: 12px;">
+                <button type="submit" class="btn btn-admin-primary">
+                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save Changes
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-default">Cancel</a>
+            </div>
+        }
+    </div>
+</div>

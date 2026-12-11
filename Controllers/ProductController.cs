@@ -11,9 +11,14 @@ namespace WebAppToy.Controllers
     {
         private GalacticToy_DbContext dbContext = new GalacticToy_DbContext(); //Khai báo 1 lần để sử dụng lại nhiều lần
         // GET: Product
-        public ActionResult Index()
+        public ActionResult Index(int? id)
         {
-            List<Product> products = dbContext.Products.ToList();
+            if(id==null)
+            {
+                Category category = dbContext.Categories.First();
+                id = category.Id;
+            }
+            List<Product> products = dbContext.Products.Where(p => p.CatId == id).ToList();
 
             return View(products);
         }

@@ -1,0 +1,124 @@
+﻿@using WebAppToy.Models;
+@{
+    ViewBag.Title = "CheckOut";
+    List<Cart> listCart = Session["Cart"] as List<Cart>;
+}
+
+<!-- breadcrumbs -->
+<div class="breadcrumbs">
+    <div class="container">
+        <ol class="breadcrumb breadcrumb1 animated wow slideInLeft" data-wow-delay=".5s">
+            <li><a href="@Url.Action("Index", "Home")"><i class="fa-solid fa-house" aria-hidden="true" style="margin-right: 6px;"></i>Home</a></li>
+            <li>@Html.ActionLink("Shopping Cart", "Index", "ShoppingCart")</li>
+            <li class="active">Check Out</li>
+        </ol>
+    </div>
+</div>
+<!-- //breadcrumbs -->
+
+<!-- checkout -->
+<div class="checkout">
+    <div class="container">
+        @if (listCart != null && listCart.Count > 0)
+        {
+            int stt = 1;
+            decimal total = listCart.Sum(x => x.Quantity * x.Product.ProPrice);
+
+            <h3 class="animated wow slideInLeft" data-wow-delay=".3s">Check Out Shopping Cart</h3>
+            <div class="table-responsive checkout-right animated wow slideInUp" data-wow-delay=".3s">
+                <table class="timetable_sub">
+                    <thead>
+                        <tr>
+                            <th>SL No.</th>
+                            <th>Product</th>
+                            <th>Product Name</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Sub Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cart in listCart)
+                        {
+                            decimal subtotal = cart.Quantity * cart.Product.ProPrice;
+                            <tr>
+                                <td class="invert">@stt</td>
+                                <td class="invert-image">
+                                    <a href="@Url.Action("Details", "Product", new { id = cart.Product.ProId })">
+                                        <img src="~/images/@cart.Product.ProImage" alt="@cart.Product.ProName" class="img-responsive cart-thumb" />
+                                    </a>
+                                </td>
+                                <td class="invert">@cart.Product.ProName</td>
+                                <td class="invert">@cart.Quantity</td>
+                                <td class="invert">$@cart.Product.ProPrice.ToString("N2")</td>
+                                <td class="invert"><strong>$@subtotal.ToString("N2")</strong></td>
+                            </tr>
+                            stt++;
+                        }
+                        <tr>
+                            <td colspan="4" class="invert" style="text-align: right; font-weight: 600;">Total:</td>
+                            <td colspan="2" class="invert" style="color: #D8703F; font-size: 1.15em; font-weight: 700;">
+                                $@total.ToString("N2")
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="checkout-form-wrap animated wow slideInUp" data-wow-delay=".4s">
+                <h4><i class="fa-solid fa-truck-fast" aria-hidden="true" style="margin-right: 8px;"></i>Customer's Information</h4>
+                @using (Html.BeginForm("ProcessOrder", "ShoppingCart", FormMethod.Post, new { id = "customer-form" }))
+                {
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label class="control-label col-md-3" for="cusName">Customer's Name <span style="color:#d9534f">*</span></label>
+                            <div class="col-md-9">
+                                <input type="text" id="cusName" name="cusName" class="form-control" placeholder="Enter your full name" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3" for="cusPhone">Customer's Phone <span style="color:#d9534f">*</span></label>
+                            <div class="col-md-9">
+                                <input type="tel" id="cusPhone" name="cusPhone" class="form-control" placeholder="Enter your phone number" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3" for="cusEmail">Customer's Email <span style="color:#d9534f">*</span></label>
+                            <div class="col-md-9">
+                                <input type="email" id="cusEmail" name="cusEmail" class="form-control" placeholder="Enter your email address" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3" for="cusAddress">Customer's Address <span style="color:#d9534f">*</span></label>
+                            <div class="col-md-9">
+                                <input type="text" id="cusAddress" name="cusAddress" class="form-control" placeholder="Enter your shipping address" required />
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; margin-top: 24px;">
+                            <div class="col-md-offset-3 col-md-9 cart-actions-row">
+                                <button type="submit" class="cart-btn cart-btn-primary">
+                                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Process Order
+                                </button>
+                                <a href="@Url.Action("Index", "ShoppingCart")" class="cart-btn cart-btn-dark">
+                                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Cart
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="cart-empty-box animated wow slideInUp" data-wow-delay=".3s">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <h4>No items in your cart!</h4>
+                <p>Please add some toys to your cart before checking out.</p>
+                <a href="@Url.Action("Index", "Product")" class="cart-btn cart-btn-primary">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Continue Shopping
+                </a>
+            </div>
+        }
+    </div>
+</div>
+<!-- //checkout -->

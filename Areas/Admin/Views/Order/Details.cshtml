@@ -1,0 +1,100 @@
+﻿@model WebAppToy.Models.Order
+
+@{
+    ViewBag.Title = "Order Details";
+    decimal grandTotal = Model.OrderDetails != null
+        ? Model.OrderDetails.Sum(d => (d.Price ?? 0m) * (d.Quantity ?? 0))
+        : 0m;
+    string statusClass = "status-" + (Model.Status ?? "processing").ToLowerInvariant();
+}
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h4><i class="fa-solid fa-receipt" aria-hidden="true"></i> Order #@Model.OrderId</h4>
+        <div class="admin-action-group">
+            <a href="@Url.Action("Edit", new { id = Model.OrderId })" class="btn btn-sm btn-admin-primary">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Update Status
+            </a>
+            <a href="@Url.Action("Index")" class="btn btn-sm btn-default">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to List
+            </a>
+        </div>
+    </div>
+    <div class="admin-card-body">
+        <div class="row" style="margin-bottom: 20px;">
+            <div class="col-md-6">
+                <h5><strong>Customer Information</strong></h5>
+                <dl class="dl-horizontal">
+                    <dt>Name</dt>
+                    <dd>@Model.CustomerName</dd>
+                    <dt>Phone</dt>
+                    <dd>@Model.CustomerPhone</dd>
+                    <dt>Email</dt>
+                    <dd>@Model.CustomerEmail</dd>
+                    <dt>Address</dt>
+                    <dd>@Model.CustomerAddress</dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <h5><strong>Order Summary</strong></h5>
+                <dl class="dl-horizontal">
+                    <dt>Order Code</dt>
+                    <dd>@(string.IsNullOrEmpty(Model.OrderName) ? "#" + Model.OrderId : Model.OrderName)</dd>
+                    <dt>Order Date</dt>
+                    <dd>@(Model.OrderDate.HasValue ? Model.OrderDate.Value.ToString("dd/MM/yyyy") : "-")</dd>
+                    <dt>Payment</dt>
+                    <dd>@Model.PaymentType</dd>
+                    <dt>Status</dt>
+                    <dd><span class="status-badge @statusClass">@Model.Status</span></dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered admin-table">
+                <thead>
+                    <tr>
+                        <th style="width: 82px;">Image</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Sub Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.OrderDetails != null && Model.OrderDetails.Count > 0)
+                    {
+                        foreach (var detail in Model.OrderDetails)
+                        {
+                            decimal unitPrice = detail.Price ?? 0m;
+                            int qty = detail.Quantity ?? 0;
+                            decimal sub = unitPrice * qty;
+                            <tr>
+                                <td>
+                                    @if (detail.Product != null && !string.IsNullOrEmpty(detail.Product.ProImage))
+                                    {
+                                        <img src="~/images/@detail.Product.ProImage" alt="@detail.Product.ProName" class="admin-thumb" />
+                                    }
+                                </td>
+                                <td><strong>@(detail.Product != null ? detail.Product.ProName : "Product #" + detail.ProductId)</strong></td>
+                                <td>@qty</td>
+                                <td>$@unitPrice.ToString("N2")</td>
+                                <td><strong>$@sub.ToString("N2")</strong></td>
+                            </tr>
+                        }
+                        <tr>
+                            <td colspan="4" class="text-right"><strong>Total:</strong></td>
+                            <td><strong style="color: #D8703F; font-size: 16px;">$@grandTotal.ToString("N2")</strong></td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">No order items recorded.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

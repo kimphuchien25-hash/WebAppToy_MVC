@@ -1,0 +1,120 @@
+﻿@{
+    string currentController = (ViewContext.RouteData.Values["controller"] ?? "").ToString();
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Galactic Toy Admin</title>
+    <link href="~/css/bootstrap.css" rel="stylesheet" type="text/css" media="all" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="~/css/admin.css?v=20261212a" rel="stylesheet" type="text/css" media="all" />
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/bootstrap-3.1.1.min.js"></script>
+</head>
+<body class="admin-body">
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-brand">
+                <a href="@Url.Action("Index", "Home", new { area = "Admin" })">
+                    <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+                    <span>
+                        Galactic Toy
+                        <span class="admin-brand-sub">Admin Panel</span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="admin-nav-section">Management</div>
+            <ul class="admin-nav">
+                <li class="@(currentController.Equals("Home", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    <a href="@Url.Action("Index", "Home", new { area = "Admin" })">
+                        <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="@(currentController.Equals("Category", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    <a href="@Url.Action("Index", "Category", new { area = "Admin" })">
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                        <span>Categories</span>
+                    </a>
+                </li>
+                <li class="@(currentController.Equals("Product", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    <a href="@Url.Action("Index", "Product", new { area = "Admin" })">
+                        <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+                        <span>Products</span>
+                    </a>
+                </li>
+                <li class="@(currentController.Equals("Order", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    <a href="@Url.Action("Index", "Order", new { area = "Admin" })">
+                        <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                        <span>Orders</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="admin-sidebar-footer">
+                <a href="@Url.Action("Index", "Home", new { area = "" })">
+                    <i class="fa-solid fa-store" aria-hidden="true"></i>
+                    <span>Back to Storefront</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <button type="button" class="admin-toggle-btn" id="adminToggleBtn" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <h1 class="admin-topbar-title">@ViewBag.Title</h1>
+                </div>
+                <div class="admin-topbar-actions">
+                    <a href="@Url.Action("Create", "Product", new { area = "Admin" })" class="btn btn-sm btn-admin-primary">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Product
+                    </a>
+                    <a href="@Url.Action("Index", "Product", new { area = "" })" class="btn btn-sm btn-default">
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i> View Shop
+                    </a>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i> @TempData["SuccessMessage"]
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> @TempData["ErrorMessage"]
+                    </div>
+                }
+
+                @RenderBody()
+            </main>
+
+            <footer class="admin-footer">
+                <span><strong>Galactic Toy Admin</strong> &mdash; ASP.NET MVC &amp; Entity Framework</span>
+                <span>Area: Admin</span>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        $(function () {
+            $("#adminToggleBtn").on("click", function () {
+                $("#adminSidebar").toggleClass("open");
+            });
+        });
+    </script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

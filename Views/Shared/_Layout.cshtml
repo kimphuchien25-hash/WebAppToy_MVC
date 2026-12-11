@@ -18,7 +18,8 @@ Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, Sony
                function hideURLbar(){ window.scrollTo(0,1); } </script>
     <!-- //for-mobile-apps -->
     <link href="~/css/bootstrap.css" rel="stylesheet" type="text/css" media="all" />
-    <link href="~/css/style.css" rel="stylesheet" type="text/css" media="all" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="~/css/style.css?v=20261212c" rel="stylesheet" type="text/css" media="all" />
     <!-- js -->
     <script src="~/js/jquery.min.js"></script>
     <!-- //js -->
@@ -49,18 +50,18 @@ Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, Sony
             <div class="header-grid">
                 <div class="header-grid-left animated wow slideInLeft" data-wow-delay=".5s">
                     <ul>
-                        <li><i class="glyphicon glyphicon-envelope" aria-hidden="true"></i><a href="mailto:info@example.com">&commat;example.com</a></li> <!--dấu a còng thay thế bằng lệnh vì c sap nhằm đó là lệnh-->
-                        <li><i class="glyphicon glyphicon-earphone" aria-hidden="true"></i>+1234 567 892</li>
-                        <li><i class="glyphicon glyphicon-log-in" aria-hidden="true"></i>@Html.ActionLink("Login", "Index", "Login")</li>
-                        <li><i class="glyphicon glyphicon-book" aria-hidden="true"></i>@Html.ActionLink("Register", "SignUp", "Login")</li>
+                        <li><i class="fa-solid fa-envelope top-icon" aria-hidden="true"></i><a href="mailto:info@example.com">&commat;example.com</a></li> <!--dấu a còng thay thế bằng lệnh vì c sap nhằm đó là lệnh-->
+                        <li><i class="fa-solid fa-phone top-icon" aria-hidden="true"></i>+1234 567 892</li>
+                        <li><i class="fa-solid fa-right-to-bracket top-icon" aria-hidden="true"></i>@Html.ActionLink("Login", "Index", "Login")</li>
+                        <li><i class="fa-solid fa-user-plus top-icon" aria-hidden="true"></i>@Html.ActionLink("Register", "SignUp", "Login")</li>
                     </ul>
                 </div>
                 <div class="header-grid-right animated wow slideInRight" data-wow-delay=".5s">
                     <ul class="social-icons">
-                        <li><a href="#" class="facebook"></a></li>
-                        <li><a href="#" class="twitter"></a></li>
-                        <li><a href="#" class="g"></a></li>
-                        <li><a href="#" class="instagram"></a></li>
+                        <li><a href="#" class="facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+                        <li><a href="#" class="twitter" aria-label="Twitter"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a></li>
+                        <li><a href="#" class="g" aria-label="Google Plus"><i class="fa-brands fa-google-plus-g" aria-hidden="true"></i></a></li>
+                        <li><a href="#" class="instagram" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
                     </ul>
                 </div>
                 <div class="clearfix"> </div>
@@ -168,13 +169,14 @@ Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, Sony
                         </div>
                     </nav>
                 </div>
+                <div class="header-actions">
                 <div class="logo-nav-right">
                     <div class="search-box">
                         <div id="sb-search" class="sb-search">
                             <form>
                                 <input class="sb-search-input" placeholder="Enter your search term..." type="search" id="search">
                                 <input class="sb-search-submit" type="submit" value="">
-                                <span class="sb-icon-search"> </span>
+                                <span class="sb-icon-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
                             </form>
                         </div>
                     </div>
@@ -187,18 +189,8 @@ Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, Sony
                     <!-- //search-scripts -->
                 </div>
                 <div class="header-right">
-                    <div class="cart box_1">
-                        <a href="@Url.Action("Index", "Cart")">
-                            <h3>
-                                <div class="total">
-                                    <span class="simpleCart_total"></span> (<span id="simpleCart_quantity" class="simpleCart_quantity"></span> items)
-                                </div>
-                                <img src="~/images/bag.png" alt="" />
-                            </h3>
-                        </a>
-                        <p><a href="javascript:;" class="simpleCart_empty">Empty Cart</a></p>
-                        <div class="clearfix"> </div>
-                    </div>
+                    @Html.Partial("_CartInfo")
+                </div>
                 </div>
                 <div class="clearfix"> </div>
             </div>
@@ -224,9 +216,9 @@ Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, Sony
                 <div class="col-md-3 footer-grid animated wow slideInLeft" data-wow-delay=".6s">
                     <h3>Contact Info</h3>
                     <ul>
-                        <li><i class="glyphicon glyphicon-map-marker" aria-hidden="true"></i>1234k Avenue, 4th block, <span>New York City.</span></li>
-                        <li><i class="glyphicon glyphicon-envelope" aria-hidden="true"></i><a href="mailto:info@example.com">info@example.com</a></li>
-                        <li><i class="glyphicon glyphicon-earphone" aria-hidden="true"></i>+1234 567 567</li>
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>1234k Avenue, 4th block, <span>New York City.</span></li>
+                        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:info@example.com">info@example.com</a></li>
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i>+1234 567 567</li>
                     </ul>
                 </div>
                 <div class="col-md-3 footer-grid animated wow slideInLeft" data-wow-delay=".7s">
@@ -291,6 +283,7 @@ Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, Sony
                         </div>
                         <div class="clearfix"> </div>
                     </div>
+                </div>
                 </div>
                 <div class="clearfix"> </div>
             </div>

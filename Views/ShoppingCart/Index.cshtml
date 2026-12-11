@@ -1,0 +1,160 @@
+﻿@using WebAppToy.Models;
+
+@{
+    ViewBag.Title = "Shopping Cart";
+    List<Cart> listCart = Session["Cart"] as List<Cart>;
+}
+
+<!-- breadcrumbs -->
+<div class="breadcrumbs">
+    <div class="container">
+        <ol class="breadcrumb breadcrumb1 animated wow slideInLeft" data-wow-delay=".5s">
+            <li><a href="@Url.Action("Index", "Home")"><i class="fa-solid fa-house" aria-hidden="true" style="margin-right: 6px;"></i>Home</a></li>
+            <li class="active">Shopping Cart</li>
+        </ol>
+    </div>
+</div>
+<!-- //breadcrumbs -->
+
+<!-- checkout -->
+<div class="checkout">
+    <div class="container">
+        @if (listCart != null && listCart.Count > 0)
+        {
+            int stt = 1;
+            int totalQty = listCart.Sum(x => x.Quantity);
+            decimal total = listCart.Sum(x => x.Quantity * x.Product.ProPrice);
+
+            <h3 class="animated wow slideInLeft" data-wow-delay=".3s">
+                Your shopping cart contains: <span>@totalQty @(totalQty == 1 ? "Product" : "Products")</span>
+            </h3>
+
+            using (Html.BeginForm("UpdateCart", "ShoppingCart", FormMethod.Post))
+            {
+                <div class="table-responsive checkout-right animated wow slideInUp" data-wow-delay=".3s">
+                    <table class="timetable_sub">
+                        <thead>
+                            <tr>
+                                <th>SL No.</th>
+                                <th>Product</th>
+                                <th>Product Name</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Sub Total</th>
+                                <th>Remove</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var cart in listCart)
+                            {
+                                decimal subtotal = cart.Quantity * cart.Product.ProPrice;
+                                <tr>
+                                    <td class="invert">@stt</td>
+                                    <td class="invert-image">
+                                        <a href="@Url.Action("Details", "Product", new { id = cart.Product.ProId })">
+                                            <img src="~/images/@cart.Product.ProImage" alt="@cart.Product.ProName" class="img-responsive cart-thumb" />
+                                        </a>
+                                    </td>
+                                    <td class="invert">
+                                        <a href="@Url.Action("Details", "Product", new { id = cart.Product.ProId })" class="cart-product-link">
+                                            @cart.Product.ProName
+                                        </a>
+                                    </td>
+                                    <td class="invert">
+                                        <div class="qty-control">
+                                            <button type="button" class="qty-btn qty-minus" aria-label="Decrease quantity">-</button>
+                                            <input type="text" name="quantity" class="quantity qty-input" value="@cart.Quantity" />
+                                            <button type="button" class="qty-btn qty-plus" aria-label="Increase quantity">+</button>
+                                        </div>
+                                    </td>
+                                    <td class="invert">$@cart.Product.ProPrice.ToString("N2")</td>
+                                    <td class="invert"><strong>$@subtotal.ToString("N2")</strong></td>
+                                    <td class="invert">
+                                        <a href="@Url.Action("RemoveItem", "ShoppingCart", new { Id = cart.Product.ProId })"
+                                           class="cart-remove-btn"
+                                           title="Delete"
+                                           onclick="return confirm('Remove this item from your cart?');">
+                                            <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                stt++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="checkout-left shopping-cart-bottom">
+                    <div class="checkout-left-basket animated wow slideInLeft" data-wow-delay=".3s">
+                        <h4>Order Summary</h4>
+                        <ul>
+                            @foreach (var cart in listCart)
+                            {
+                                decimal subtotal = cart.Quantity * cart.Product.ProPrice;
+                                <li>@cart.Product.ProName (x@(cart.Quantity)) <span>$@subtotal.ToString("N2")</span></li>
+                            }
+                            <li class="cart-summary-total">Total <span>$@total.ToString("N2")</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="checkout-right-actions animated wow slideInRight" data-wow-delay=".3s">
+                        <div class="cart-actions-row">
+                            <button type="submit" class="cart-btn cart-btn-outline">
+                                <i class="fa-solid fa-rotate" aria-hidden="true"></i> Update Cart
+                            </button>
+                            <a href="@Url.Action("ClearCart", "ShoppingCart")"
+                               class="cart-btn cart-btn-danger"
+                               onclick="return confirm('Clear all items from your cart?');">
+                                <i class="fa-solid fa-trash" aria-hidden="true"></i> Empty Cart
+                            </a>
+                            <a href="@Url.Action("Index", "Product")" class="cart-btn cart-btn-dark">
+                                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Continue Shopping
+                            </a>
+                            <a href="@Url.Action("CheckOut", "ShoppingCart")" class="cart-btn cart-btn-primary">
+                                Check Out <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <span id="errmsg" class="cart-errmsg"></span>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="cart-empty-box animated wow slideInUp" data-wow-delay=".3s">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <h4>No items in your cart!</h4>
+                <p>Your Galactic Toy cart is currently empty.</p>
+                <a href="@Url.Action("Index", "Product")" class="cart-btn cart-btn-primary">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Continue to shopping
+                </a>
+            </div>
+        }
+    </div>
+</div>
+<!-- //checkout -->
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".quantity").keypress(function (e) {
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+                $("#errmsg").html("Enter digits only!").show().fadeOut("slow");
+                return false;
+            }
+        });
+
+        $(".qty-plus").on("click", function () {
+            var $input = $(this).siblings(".qty-input");
+            var val = parseInt($input.val(), 10) || 0;
+            $input.val(val + 1);
+        });
+
+        $(".qty-minus").on("click", function () {
+            var $input = $(this).siblings(".qty-input");
+            var val = parseInt($input.val(), 10) || 1;
+            if (val > 1) {
+                $input.val(val - 1);
+            }
+        });
+    });
+</script>

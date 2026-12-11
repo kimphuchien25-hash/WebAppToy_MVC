@@ -1,0 +1,63 @@
+﻿@model WebAppToy.Models.Product
+
+@{
+    ViewBag.Title = "Product Details";
+}
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h4><i class="fa-solid fa-circle-info" aria-hidden="true"></i> @Model.ProName</h4>
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-default">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to List
+        </a>
+    </div>
+    <div class="admin-card-body">
+        <div class="row">
+            <div class="col-md-4 text-center">
+                @if (!string.IsNullOrEmpty(Model.ProImage))
+                {
+                    <img src="~/images/@Model.ProImage" alt="@Model.ProName" class="admin-thumb-lg" />
+                    <p class="text-muted" style="margin-top: 8px;"><small>Path: @Model.ProImage</small></p>
+                }
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap;">
+                    @if (!string.IsNullOrEmpty(Model.ProImage2))
+                    {
+                        <img src="~/images/@Model.ProImage2" alt="@Model.ProName 2" class="admin-thumb" />
+                    }
+                    @if (!string.IsNullOrEmpty(Model.ProImage3))
+                    {
+                        <img src="~/images/@Model.ProImage3" alt="@Model.ProName 3" class="admin-thumb" />
+                    }
+                </div>
+            </div>
+            <div class="col-md-8">
+                <dl class="dl-horizontal">
+                    <dt>ID</dt>
+                    <dd>#@Model.ProId</dd>
+                    <dt>Product Name</dt>
+                    <dd><strong>@Model.ProName</strong></dd>
+                    <dt>Category</dt>
+                    <dd>@(Model.Category != null ? Model.Category.CatName : "-")</dd>
+                    <dt>Price</dt>
+                    <dd><strong style="color: #D8703F;">$@Model.ProPrice.ToString("N2")</strong></dd>
+                    <dt>Old Price</dt>
+                    <dd>@(Model.ProOldPrice.HasValue ? "$" + Model.ProOldPrice.Value.ToString("N2") : "-")</dd>
+                    <dt>Short Description</dt>
+                    <dd>@Model.ProShortDescription</dd>
+                    <dt>Long Description</dt>
+                    <dd>@Model.ProLongDescription</dd>
+                </dl>
+
+                <div class="admin-action-group" style="margin-top: 20px;">
+                    <a href="@Url.Action("Edit", new { id = Model.ProId })" class="btn btn-admin-primary">
+                        <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit
+                    </a>
+                    <a href="@Url.Action("Details", "Product", new { area = "", id = Model.ProId })" class="btn btn-default" target="_blank">
+                        <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> View in Storefront
+                    </a>
+                    <a href="@Url.Action("Index")" class="btn btn-default">Back to List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

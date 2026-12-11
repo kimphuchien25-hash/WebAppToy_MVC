@@ -1,0 +1,48 @@
+﻿@model WebAppToy.Models.Category
+
+@{
+    ViewBag.Title = "Delete Category";
+}
+
+<div class="admin-card" style="max-width: 680px;">
+    <div class="admin-card-header">
+        <h4><i class="fa-solid fa-trash" aria-hidden="true"></i> Delete Category</h4>
+        <a href="@Url.Action("Index")" class="btn btn-sm btn-default">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to List
+        </a>
+    </div>
+    <div class="admin-card-body">
+        @if (ViewBag.DeleteError != null)
+        {
+            <div class="alert alert-danger">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> @ViewBag.DeleteError
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                Are you sure you want to delete this category?
+            </div>
+        }
+
+        <dl class="dl-horizontal">
+            <dt>ID</dt>
+            <dd>#@Model.Id</dd>
+            <dt>Category Name</dt>
+            <dd><strong>@Model.CatName</strong></dd>
+            <dt>Products Count</dt>
+            <dd>@(Model.Products != null ? Model.Products.Count : 0)</dd>
+        </dl>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="admin-action-group">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fa-solid fa-trash" aria-hidden="true"></i> Confirm Delete
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-default">Back to List</a>
+            </div>
+        }
+    </div>
+</div>
