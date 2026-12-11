@@ -24,7 +24,7 @@ $(document).ready(function(){
 
 	/* ---- Using Modernizr to check if the "required" and "placeholder" attributes are supported ---- */
 
-	if (!Modernizr.input.placeholder) {
+	if (typeof Modernizr !== 'undefined' && !Modernizr.input.placeholder) {
 		$('.email').val('Input your e-mail address here...');
 		$('.email').focus(function() {
 			if($(this).val() == 'Input your e-mail address here...') {
@@ -36,7 +36,7 @@ $(document).ready(function(){
 	// for detecting if the browser is Safari
 	var browser = navigator.userAgent.toLowerCase();
 
-	if(!Modernizr.input.required || (browser.indexOf("safari") != -1 && browser.indexOf("chrome") == -1)) {
+	if((typeof Modernizr !== 'undefined' && !Modernizr.input.required) || (browser.indexOf("safari") != -1 && browser.indexOf("chrome") == -1)) {
 		$('form').submit(function() {
 			$('.popup').remove();
 			if(!$('.email').val() || $('.email').val() == 'Input your e-mail address here...') {

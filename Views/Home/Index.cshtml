@@ -1,6 +1,24 @@
-﻿
+﻿@model IEnumerable<WebAppToy.Models.Product>
 @{
     ViewBag.Title = "Index";
+    var allProducts = Model != null ? Model.ToList() : new List<WebAppToy.Models.Product>();
+    int[] preferredIds = new[] { 2, 14, 19, 30, 20, 23, 11 };
+    var featured = preferredIds
+        .Select(fid => allProducts.FirstOrDefault(p => p.ProId == fid))
+        .Where(p => p != null)
+        .ToList();
+    if (featured.Count < 7)
+    {
+        foreach (var p in allProducts)
+        {
+            if (featured.All(f => f.ProId != p.ProId))
+            {
+                featured.Add(p);
+                if (featured.Count == 7) { break; }
+            }
+        }
+    }
+    var promoToy = allProducts.FirstOrDefault(p => p.ProId == 19) ?? allProducts.FirstOrDefault();
 }
 
 <!-- banner -->
@@ -14,21 +32,21 @@
                     <article style="position: absolute; width: 100%; opacity: 0;">
                         <div class="banner-wrap">
                             <div class="banner-info1">
-                                <p>T-Shirts + Formal Pants + Jewellery + Cosmetics</p>
+                                <p>Anime Figures + Gundam + Building Blocks + Blind Box</p>
                             </div>
                         </div>
                     </article>
                     <article style="position: absolute; width: 100%; opacity: 0;">
                         <div class="banner-wrap">
                             <div class="banner-info1">
-                                <p>Toys + Furniture + Lighting + Watches</p>
+                                <p>Plush Dolls + Stress Relief + Puzzles + Mini Games</p>
                             </div>
                         </div>
                     </article>
                     <article style="position: absolute; width: 100%; opacity: 0;">
                         <div class="banner-wrap">
                             <div class="banner-info1">
-                                <p>Tops + Books & Media + Sports</p>
+                                <p>Galactic Toy + Collectibles + Gifts &amp; DIY</p>
                             </div>
                         </div>
                     </article>
@@ -48,47 +66,55 @@
         <div class="banner-bottom-grids">
             <div class="banner-bottom-grid-left animated wow slideInLeft" data-wow-delay=".5s">
                 <div class="grid">
-                    <figure class="effect-julia">
-                        <img src="~/images/4.jpg" alt=" " class="img-responsive" />
-                        <figcaption>
-                            <h3>Best <span>Store</span><i> in online shopping</i></h3>
-                            <div>
-                                <p>Cupidatat non proident, sunt</p>
-                                <p>Officia deserunt mollit anim</p>
-                                <p>Laboris nisi ut aliquip consequat</p>
-                            </div>
-                        </figcaption>
-                    </figure>
+                    <a href="@Url.Action("Index", "Product", new { id = 1 })">
+                        <figure class="effect-julia">
+                            <img src="~/images/Toy/mh-furina-genshin.jpg" alt="Anime Figures" class="img-responsive home-promo-tall" />
+                            <figcaption>
+                                <h3>Best <span>Store</span><i> in online shopping</i></h3>
+                                <div>
+                                    <p>Mô hình Anime Figure sắc nét</p>
+                                    <p>Gundam &amp; Funko Pop chính hãng</p>
+                                    <p>Sưu tầm bàn học &amp; quà tặng</p>
+                                </div>
+                            </figcaption>
+                        </figure>
+                    </a>
                 </div>
             </div>
             <div class="banner-bottom-grid-left1 animated wow slideInUp" data-wow-delay=".5s">
                 <div class="banner-bottom-grid-left-grid left1-grid grid-left-grid1">
-                    <div class="banner-bottom-grid-left-grid1">
-                        <img src="~/images/1.jpg" alt=" " class="img-responsive" />
-                    </div>
-                    <div class="banner-bottom-grid-left1-pos">
-                        <p>Discount 45%</p>
-                    </div>
+                    <a href="@Url.Action("Index", "Product", new { id = 7 })">
+                        <div class="banner-bottom-grid-left-grid1">
+                            <img src="~/images/Toy/bl-sanrio-pastel.jpg" alt="Blind Box Collection" class="img-responsive home-promo-half" />
+                        </div>
+                        <div class="banner-bottom-grid-left1-pos">
+                            <p>Discount 45%</p>
+                        </div>
+                    </a>
                 </div>
                 <div class="banner-bottom-grid-left-grid left1-grid grid-left-grid1">
-                    <div class="banner-bottom-grid-left-grid1">
-                        <img src="~/images/2.jpg" alt=" " class="img-responsive" />
-                    </div>
-                    <div class="banner-bottom-grid-left1-position">
-                        <div class="banner-bottom-grid-left1-pos1">
-                            <p>Latest New Collections</p>
+                    <a href="@Url.Action("Index", "Product", new { id = 6 })">
+                        <div class="banner-bottom-grid-left-grid1">
+                            <img src="~/images/Toy/lr-vali-phong-ngu-diy.jpg" alt="Building & DIY Kits" class="img-responsive home-promo-half" />
                         </div>
-                    </div>
+                        <div class="banner-bottom-grid-left1-position">
+                            <div class="banner-bottom-grid-left1-pos1">
+                                <p>Latest New Collections</p>
+                            </div>
+                        </div>
+                    </a>
                 </div>
             </div>
             <div class="banner-bottom-grid-right animated wow slideInRight" data-wow-delay=".5s">
                 <div class="banner-bottom-grid-left-grid grid-left-grid1">
-                    <div class="banner-bottom-grid-left-grid1">
-                        <img src="~/images/3.jpg" alt=" " class="img-responsive" />
-                    </div>
-                    <div class="grid-left-grid1-pos">
-                        <p>top and classic designs <span>2016 Collection</span></p>
-                    </div>
+                    <a href="@Url.Action("Index", "Product", new { id = 1 })">
+                        <div class="banner-bottom-grid-left-grid1">
+                            <img src="~/images/Toy/mh-anya-mimikyu.jpg" alt="Anya Mimikyu Figure" class="img-responsive home-promo-right" />
+                        </div>
+                        <div class="grid-left-grid1-pos">
+                            <p>top and classic designs <span>2026 Collection</span></p>
+                        </div>
+                    </a>
                 </div>
             </div>
             <div class="clearfix"> </div>
@@ -101,92 +127,20 @@
     <div class="container">
         <h3 class="animated wow zoomIn" data-wow-delay=".5s">New Collections</h3>
         <p class="est animated wow zoomIn" data-wow-delay=".5s">
-            Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
-            deserunt mollit anim id est laborum.
+            Explore our featured Anime Figures, Building Kits, and Mystery Blind Boxes at Galactic Toy.
         </p>
-        <div class="new-collections-grids">
-            <div class="col-md-3 new-collections-grid">
-                <div class="new-collections-grid1 animated wow slideInUp" data-wow-delay=".5s">
-                    <div class="new-collections-grid1-image">
-                        <a href="@Url.Action("Details", "Product")" class="product-image"><img src="~/images/7.jpg" alt=" " class="img-responsive" /></a>
-                        <div class="new-collections-grid1-image-pos">
-                            @Html.ActionLink("Quick View", "Details", "Product")
-                        </div>
-                        <div class="new-collections-grid1-right">
-                            <div class="rating">
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                                <div class="clearfix"> </div>
-                            </div>
-                        </div>
-                    </div>
-                    <h4>@Html.ActionLink("Formal Shirt", "Details", "Product")</h4>
-                    <p>Vel illum qui dolorem eum fugiat.</p>
-                    <div class="new-collections-grid1-left simpleCart_shelfItem">
-                        <p><i>$325</i> <span class="item_price">$250</span><a class="item_add" href="#">add to cart </a></p>
-                    </div>
-                </div>
-                <div class="new-collections-grid1 animated wow slideInUp" data-wow-delay=".5s">
-                    <div class="new-collections-grid1-image">
-                        <a href="@Url.Action("Details", "Product")" class="product-image"><img src="~/images/8.jpg" alt=" " class="img-responsive" /></a>
-                        <div class="new-collections-grid1-image-pos">
-                            @Html.ActionLink("Quick View", "Details", "Product")
-                        </div>
-                        <div class="new-collections-grid1-right">
-                            <div class="rating">
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                                <div class="clearfix"> </div>
-                            </div>
-                        </div>
-                    </div>
-                    <h4>@Html.ActionLink("Formal Shirt", "Details", "Product")</h4>
-                    <p>Vel illum qui dolorem eum fugiat.</p>
-                    <div class="new-collections-grid1-left simpleCart_shelfItem">
-                        <p><i>$280</i> <span class="item_price">$150</span><a class="item_add" href="#">add to cart </a></p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 new-collections-grid">
-                <div class="new-collections-grid1 new-collections-grid1-image-width animated wow slideInUp" data-wow-delay=".5s">
-                    <div class="new-collections-grid1-image">
-                        <a href="@Url.Action("Details", "Product")" class="product-image"><img src="~/images/5.jpg" alt=" " class="img-responsive" /></a>
-                        <div class="new-collections-grid1-image-pos new-collections-grid1-image-pos1">
-                            @Html.ActionLink("Quick View", "Details", "Product")
-                        </div>
-                        <div class="new-collections-grid1-right new-collections-grid1-right-rate">
-                            <div class="rating">
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                                <div class="clearfix"> </div>
-                            </div>
-                        </div>
-                        <div class="new-one">
-                            <p>New</p>
-                        </div>
-                    </div>
-                    <h4>@Html.ActionLink("Dining Table", "Details", "Product")</h4>
-                    <p>Vel illum qui dolorem eum fugiat.</p>
-                    <div class="new-collections-grid1-left simpleCart_shelfItem">
-                        <p><i>$580</i> <span class="item_price">$550</span><a class="item_add" href="#">add to cart </a></p>
-                    </div>
-                </div>
-                <div class="new-collections-grid-sub-grids">
-                    <div class="new-collections-grid1-sub">
+        @if (featured.Count >= 7)
+        {
+            <div class="new-collections-grids">
+                <div class="col-md-3 new-collections-grid">
+                    @for (int i = 0; i <= 1; i++)
+                    {
+                        var p = featured[i];
                         <div class="new-collections-grid1 animated wow slideInUp" data-wow-delay=".5s">
                             <div class="new-collections-grid1-image">
-                                <a href="@Url.Action("Details", "Product")" class="product-image"><img src="~/images/6.jpg" alt=" " class="img-responsive" /></a>
+                                <a href="@Url.Action("Details", "Product", new { id = p.ProId })" class="product-image"><img src="~/images/@p.ProImage" alt="@p.ProName" class="img-responsive home-card-img" /></a>
                                 <div class="new-collections-grid1-image-pos">
-                                    @Html.ActionLink("Quick View", "Details", "Product")
+                                    @Html.ActionLink("Quick View", "Details", "Product", new { id = p.ProId }, null)
                                 </div>
                                 <div class="new-collections-grid1-right">
                                     <div class="rating">
@@ -194,146 +148,183 @@
                                         <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
                                         <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
                                         <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                        <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
                                         <div class="clearfix"> </div>
                                     </div>
                                 </div>
                             </div>
-                            <h4>@Html.ActionLink("Wall Lamp", "Details", "Product")</h4>
-                            <p>Vel illum qui dolorem eum fugiat.</p>
+                            <h4>@Html.ActionLink(p.ProName, "Details", "Product", new { id = p.ProId }, null)</h4>
+                            <p>@p.ProShortDescription</p>
                             <div class="new-collections-grid1-left simpleCart_shelfItem">
-                                <p><i>$480</i> <span class="item_price">$400</span><a class="item_add" href="#">add to cart </a></p>
+                                <p>
+                                    @if (p.ProOldPrice.HasValue) { <i>$@p.ProOldPrice</i> }
+                                    <span class="item_price">$@p.ProPrice</span>
+                                    <a href="@Url.Action("OrderNow", "ShoppingCart", new { Id = p.ProId })">add to cart </a>
+                                </p>
                             </div>
                         </div>
+                    }
+                </div>
+                <div class="col-md-6 new-collections-grid">
+                    @{
+                        var centerTop = featured[2];
+                    }
+                    <div class="new-collections-grid1 new-collections-grid1-image-width animated wow slideInUp" data-wow-delay=".5s">
+                        <div class="new-collections-grid1-image">
+                            <a href="@Url.Action("Details", "Product", new { id = centerTop.ProId })" class="product-image"><img src="~/images/@centerTop.ProImage" alt="@centerTop.ProName" class="img-responsive home-card-img-lg" /></a>
+                            <div class="new-collections-grid1-image-pos new-collections-grid1-image-pos1">
+                                @Html.ActionLink("Quick View", "Details", "Product", new { id = centerTop.ProId }, null)
+                            </div>
+                            <div class="new-collections-grid1-right new-collections-grid1-right-rate">
+                                <div class="rating">
+                                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                    <div class="clearfix"> </div>
+                                </div>
+                            </div>
+                            <div class="new-one">
+                                <p>New</p>
+                            </div>
+                        </div>
+                        <h4>@Html.ActionLink(centerTop.ProName, "Details", "Product", new { id = centerTop.ProId }, null)</h4>
+                        <p>@centerTop.ProShortDescription</p>
+                        <div class="new-collections-grid1-left simpleCart_shelfItem">
+                            <p>
+                                @if (centerTop.ProOldPrice.HasValue) { <i>$@centerTop.ProOldPrice</i> }
+                                <span class="item_price">$@centerTop.ProPrice</span>
+                                <a href="@Url.Action("OrderNow", "ShoppingCart", new { Id = centerTop.ProId })">add to cart </a>
+                            </p>
+                        </div>
                     </div>
-                    <div class="new-collections-grid1-sub">
+                    <div class="new-collections-grid-sub-grids">
+                        @for (int i = 3; i <= 4; i++)
+                        {
+                            var p = featured[i];
+                            <div class="new-collections-grid1-sub">
+                                <div class="new-collections-grid1 animated wow slideInUp" data-wow-delay=".5s">
+                                    <div class="new-collections-grid1-image">
+                                        <a href="@Url.Action("Details", "Product", new { id = p.ProId })" class="product-image"><img src="~/images/@p.ProImage" alt="@p.ProName" class="img-responsive home-card-img" /></a>
+                                        <div class="new-collections-grid1-image-pos">
+                                            @Html.ActionLink("Quick View", "Details", "Product", new { id = p.ProId }, null)
+                                        </div>
+                                        <div class="new-collections-grid1-right">
+                                            <div class="rating">
+                                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
+                                                <div class="clearfix"> </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h4>@Html.ActionLink(p.ProName, "Details", "Product", new { id = p.ProId }, null)</h4>
+                                    <p>@p.ProShortDescription</p>
+                                    <div class="new-collections-grid1-left simpleCart_shelfItem">
+                                        <p>
+                                            @if (p.ProOldPrice.HasValue) { <i>$@p.ProOldPrice</i> }
+                                            <span class="item_price">$@p.ProPrice</span>
+                                            <a href="@Url.Action("OrderNow", "ShoppingCart", new { Id = p.ProId })">add to cart </a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        <div class="clearfix"> </div>
+                    </div>
+                </div>
+                <div class="col-md-3 new-collections-grid">
+                    @for (int i = 5; i <= 6; i++)
+                    {
+                        var p = featured[i];
                         <div class="new-collections-grid1 animated wow slideInUp" data-wow-delay=".5s">
                             <div class="new-collections-grid1-image">
-                                <a href="@Url.Action("Details", "Product")" class="product-image"><img src="~/images/9.jpg" alt=" " class="img-responsive" /></a>
+                                <a href="@Url.Action("Details", "Product", new { id = p.ProId })" class="product-image"><img src="~/images/@p.ProImage" alt="@p.ProName" class="img-responsive home-card-img" /></a>
                                 <div class="new-collections-grid1-image-pos">
-                                    @Html.ActionLink("Quick View", "Details", "Product")
+                                    @Html.ActionLink("Quick View", "Details", "Product", new { id = p.ProId }, null)
                                 </div>
                                 <div class="new-collections-grid1-right">
                                     <div class="rating">
                                         <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                        <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                                        <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                                        <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
+                                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
                                         <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
                                         <div class="clearfix"> </div>
                                     </div>
                                 </div>
                             </div>
-                            <h4>@Html.ActionLink("Wall Lamp", "Details", "Product")</h4>
-                            <p>Vel illum qui dolorem eum fugiat.</p>
+                            <h4>@Html.ActionLink(p.ProName, "Details", "Product", new { id = p.ProId }, null)</h4>
+                            <p>@p.ProShortDescription</p>
                             <div class="new-collections-grid1-left simpleCart_shelfItem">
-                                <p><i>$280</i> <span class="item_price">$150</span><a class="item_add" href="#">add to cart </a></p>
+                                <p>
+                                    @if (p.ProOldPrice.HasValue) { <i>$@p.ProOldPrice</i> }
+                                    <span class="item_price">$@p.ProPrice</span>
+                                    <a href="@Url.Action("OrderNow", "ShoppingCart", new { Id = p.ProId })">add to cart </a>
+                                </p>
                             </div>
                         </div>
-                    </div>
-                    <div class="clearfix"> </div>
+                    }
                 </div>
+                <div class="clearfix"> </div>
             </div>
-            <div class="col-md-3 new-collections-grid">
-                <div class="new-collections-grid1 animated wow slideInUp" data-wow-delay=".5s">
-                    <div class="new-collections-grid1-image">
-                        <a href="@Url.Action("Details", "Product")" class="product-image"><img src="~/images/10.jpg" alt=" " class="img-responsive" /></a>
-                        <div class="new-collections-grid1-image-pos">
-                            @Html.ActionLink("Quick View", "Details", "Product")
-                        </div>
-                        <div class="new-collections-grid1-right">
-                            <div class="rating">
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                                <div class="clearfix"> </div>
-                            </div>
-                        </div>
-                    </div>
-                    <h4>@Html.ActionLink("Pearl & Stone Anklet", "Details", "Product")</h4>
-                    <p>Vel illum qui dolorem eum fugiat.</p>
-                    <div class="new-collections-grid1-left simpleCart_shelfItem">
-                        <p><i>$180</i> <span class="item_price">$120</span><a class="item_add" href="#">add to cart </a></p>
-                    </div>
-                </div>
-                <div class="new-collections-grid1 animated wow slideInUp" data-wow-delay=".5s">
-                    <div class="new-collections-grid1-image">
-                        <a href="@Url.Action("Details", "Product")" class="product-image"><img src="~/images/11.jpg" alt=" " class="img-responsive" /></a>
-                        <div class="new-collections-grid1-image-pos">
-                            @Html.ActionLink("Quick View", "Details", "Product")
-                        </div>
-                        <div class="new-collections-grid1-right">
-                            <div class="rating">
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                                <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                                <div class="clearfix"> </div>
-                            </div>
-                        </div>
-                    </div>
-                    <h4>@Html.ActionLink("Stones Bangles", "Details", "Product")</h4>
-                    <p>Vel illum qui dolorem eum fugiat.</p>
-                    <div class="new-collections-grid1-left simpleCart_shelfItem">
-                        <p><i>$340</i> <span class="item_price">$257</span>@Html.ActionLink("add to cart", "Details", "Product")</p>
-                    </div>
-                </div>
-            </div>
-            <div class="clearfix"> </div>
-        </div>
+        }
     </div>
 </div>
 <!-- //collections -->
 <!-- new-timer -->
-<div class="timer">
-    <div class="container">
-        <div class="timer-grids">
-            <div class="col-md-8 timer-grid-left animated wow slideInLeft" data-wow-delay=".5s">
-                <h3>@Html.ActionLink("sunt in culpa qui officia deserunt mollit", "Details", "Product")</h3>
-                <div class="rating">
-                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                    <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
-                    <div class="rating-left"><i class="fa-regular fa-star star-off" aria-hidden="true"></i></div>
-                    <div class="clearfix"> </div>
+@if (promoToy != null)
+{
+    <div class="timer">
+        <div class="container">
+            <div class="timer-grids">
+                <div class="col-md-8 timer-grid-left animated wow slideInLeft" data-wow-delay=".5s">
+                    <h3>@Html.ActionLink(promoToy.ProName, "Details", "Product", new { id = promoToy.ProId }, null)</h3>
+                    <div class="rating">
+                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                        <div class="rating-left"><i class="fa-solid fa-star star-on" aria-hidden="true"></i></div>
+                        <div class="clearfix"> </div>
+                    </div>
+                    <div class="new-collections-grid1-left simpleCart_shelfItem timer-grid-left-price">
+                        <p>
+                            @if (promoToy.ProOldPrice.HasValue) { <i>$@promoToy.ProOldPrice</i> }
+                            <span class="item_price">$@promoToy.ProPrice</span>
+                        </p>
+                        <h4>@promoToy.ProLongDescription</h4>
+                        <p><a class="timer_add" href="@Url.Action("OrderNow", "ShoppingCart", new { Id = promoToy.ProId })">add to cart </a></p>
+                    </div>
+                    <div id="counter"> </div>
+                    <script src="~/js/jquery.countdown.js"></script>
+                    <script src="~/js/script.js?v=20261212f"></script>
                 </div>
-                <div class="new-collections-grid1-left simpleCart_shelfItem timer-grid-left-price">
-                    <p><i>$580</i> <span class="item_price">$550</span></p>
-                    <h4>
-                        Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam,
-                        nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit
-                        qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui
-                        dolorem eum fugiat quo voluptas nulla pariatur.
-                    </h4>
-                    <p><a class="item_add timer_add" href="#">add to cart </a></p>
-                </div>
-                <div id="counter"> </div>
-                <script src="~/js/jquery.countdown.js"></script>
-                <script src="~/js/script.js"></script>
-            </div>
-            <div class="col-md-4 timer-grid-right animated wow slideInRight" data-wow-delay=".5s">
-                <div class="timer-grid-right1">
-                    <img src="~/images/17.jpg" alt=" " class="img-responsive" />
-                    <div class="timer-grid-right-pos">
-                        <h4>Special Offer</h4>
+                <div class="col-md-4 timer-grid-right animated wow slideInRight" data-wow-delay=".5s">
+                    <div class="timer-grid-right1">
+                        <a href="@Url.Action("Details", "Product", new { id = promoToy.ProId })">
+                            <img src="~/images/@promoToy.ProImage" alt="@promoToy.ProName" class="img-responsive" />
+                        </a>
+                        <div class="timer-grid-right-pos">
+                            <h4>Special Offer</h4>
+                        </div>
                     </div>
                 </div>
+                <div class="clearfix"> </div>
             </div>
-            <div class="clearfix"> </div>
         </div>
     </div>
-</div>
+}
 <!-- //new-timer -->
 <!-- collections-bottom -->
 <div class="collections-bottom">
     <div class="container">
         <div class="collections-bottom-grids">
             <div class="collections-bottom-grid animated wow slideInLeft" data-wow-delay=".5s">
-                <h3>45% Offer For <span>Women & Children's</span></h3>
+                <h3>45% Offer For <span>Toys &amp; Collectibles</span></h3>
             </div>
         </div>
         <div class="newsletter animated wow slideInUp" data-wow-delay=".5s">

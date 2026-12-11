@@ -315,7 +315,7 @@ a.simpleCart_empty {
 /*-- //header --*/
 /*-- banner --*/
 .banner{
-	background:url(../images/banner.jpg) no-repeat 0px 0px;
+	background:url(../images/Toy/banner-hero.jpg) no-repeat center center;
 	background-size:cover;
 	-webkit-background-size:cover;
 	-moz-background-size:cover;
@@ -840,7 +840,7 @@ p.est{
 /*-- //new-collections --*/
 /*-- collections-bottom --*/
 .collections-bottom-grids{
-	background:url(../images/12.jpg) no-repeat 0px 0px;
+	background:url(../images/Toy/banner-collection.jpg) no-repeat center center;
 	background-size:cover;
 	-webkit-background-size:cover;
 	-moz-background-size:cover;
@@ -3439,7 +3439,7 @@ td.invert-image a img {
 		bottom: 25% !important;
 	}
 	.collections-bottom-grids {
-		background: url(../images/12.jpg) no-repeat -120px 0px;
+		background: url(../images/Toy/banner-collection.jpg) no-repeat center center;
 		background-size: cover;
 		-webkit-background-size: cover;
 		-moz-background-size: cover;
@@ -3713,7 +3713,7 @@ td.invert-image a img {
 		font-size: 1.3em;
 	}
 	.collections-bottom-grids {
-		background: url(../images/12.jpg) no-repeat -80px 0px;
+		background: url(../images/Toy/banner-collection.jpg) no-repeat center center;
 		background-size: cover;
 		-webkit-background-size: cover;
 		-moz-background-size: cover;
@@ -4451,4 +4451,199 @@ ul.social-icons li a.instagram:hover {
 .header .box_1 p a:hover {
     color: #D8703F;
     text-decoration: none;
+}
+
+/* Equal-height Product Grid rows (prevents float snagging with 10+ products) */
+.products-right-grids-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 1em 0.5em !important;
+}
+.products-right-grids-bottom > .clearfix {
+    display: none;
+}
+.products-right-grids-bottom-grid {
+    display: flex;
+    margin-bottom: 16px;
+}
+.products-right-grid1 {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 0 !important;
+}
+.products-right-grid1-add-cart {
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+/* Toy storefront image sizing, contrast overlays & equal-height grids */
+.banner-bottom-grid-left .grid figure {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 460px;
+}
+.home-promo-tall {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    opacity: 0.85;
+}
+.home-promo-half {
+    width: 100%;
+    height: 223px;
+    object-fit: cover;
+    display: block;
+}
+.home-promo-right {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    display: block;
+}
+.banner-bottom-grid-left1-pos,
+.banner-bottom-grid-left1-pos1 {
+    background: rgba(15, 20, 34, 0.56);
+    padding: 12px 16px;
+    border-radius: 4px;
+}
+.grid-left-grid1-pos {
+    background: rgba(15, 20, 34, 0.62);
+    padding: 10px 14px;
+    border-radius: 4px;
+}
+.home-card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #fff;
+    padding: 8px;
+}
+.home-card-img-lg {
+    width: 100%;
+    height: 290px;
+    object-fit: contain;
+    background: #fff;
+    padding: 10px;
+}
+.related-toy-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -10px;
+    margin-right: -10px;
+}
+.related-toy-row > .new-collections-grid {
+    display: flex;
+    padding: 0 10px 20px;
+}
+.related-toy-row .new-collections-grid1 {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.related-toy-row .new-collections-grid1 .products-right-grid1-add-cart {
+    margin-top: auto;
+    padding-top: 8px;
+}
+.new-products-grid-left img {
+    width: 100%;
+    height: 85px;
+    object-fit: contain;
+    background: #fff;
+    padding: 4px;
+    border: 1px solid #eee;
+}
+.men-position img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    display: block;
+}
+.men-position-pos {
+    background: rgba(15, 20, 34, 0.68);
+    padding: 14px 16px;
+    border-radius: 4px;
+    left: 20px;
+    right: 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+.men-position-pos h4,
+.men-position-pos h5 {
+    font-size: 1.5em;
+}
+.timer {
+    overflow-x: hidden;
+}
+figure.effect-julia figcaption {
+    background: linear-gradient(180deg, rgba(15, 20, 34, 0.56) 0%, rgba(15, 20, 34, 0.14) 55%, rgba(15, 20, 34, 0.56) 100%);
+}
+figure.effect-julia h3 {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+.products-right-grids-position img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+.products-right-grids-position1 {
+    background: rgba(15, 20, 34, 0.58);
+    padding: 14px 20px;
+    border-radius: 4px;
+}
+.timer-grid-right1 img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    background: #fff;
+    padding: 12px;
+    border-radius: 6px;
+}
+.timer-grid-right1:hover img {
+    -webkit-transform: scale(1.06);
+    -ms-transform: scale(1.06);
+    -o-transform: scale(1.06);
+    transform: scale(1.06);
+}
+.collections-bottom-grid {
+    background: rgba(15, 20, 34, 0.68);
+    border-color: rgba(255, 255, 255, 0.45);
+}
+.collections-bottom-grid h3 span {
+    color: #ffc229;
+}
+.footer-grid-left img {
+    width: 100%;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+}
+@media (max-width: 768px) {
+    .banner-bottom-grid-left .grid figure,
+    .home-promo-tall,
+    .home-promo-right {
+        height: 320px;
+    }
+    .home-promo-half {
+        height: 200px;
+    }
+}
+.new-collections .new-collections-grid1-left p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 6px;
+}
+.new-collections .new-collections-grid1-left p span {
+    margin: 0 4px 0 0;
+}
+.new-collections .new-collections-grid1-left p a,
+.new-collections .products-right-grid1-add-cart p a {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 12.5px;
+    padding: 0.45em 0.75em;
 }
